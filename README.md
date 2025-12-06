@@ -1,6 +1,5 @@
 # 🛠️ PCB Defect Detection — Milestone 1
 
-### Internship Project: Vision-Based PCB Quality Inspection  
 **Status:** ✔ Completed  
 **Name:** Rochan Shah  
 **Domain:** Image Processing | OpenCV
