@@ -16,15 +16,14 @@ pcb-defect-dataset/
 milestone1_outputs/**/*.jpg
 milestone1_outputs/**/*.png
 milestone1_outputs/**/*.json
-!milestone1_outputs/visualizations/sample_01_complete.jpg
-!milestone1_outputs/visualizations/sample_02_complete.jpg
 
 # Module 2 outputs
 module2_outputs/**/*.jpg
 module2_outputs/**/*.png
 module2_outputs/**/*.json
-!module2_outputs/contour_visualizations/sample_01_contours.jpg
-!module2_outputs/contour_visualizations/sample_02_contours.jpg
+
+# Sample outputs folder is included in repository
+!sample_outputs/
 
 # IDE
 .vscode/
