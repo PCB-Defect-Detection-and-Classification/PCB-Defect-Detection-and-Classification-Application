@@ -33,7 +33,7 @@ This module implements the core logic that identifies defects using image subtra
 5. **Morphological Filtering**: Apply Opening (to remove small white noise) and Dilation/Closing (to solidify defect regions).
 6. **Contour Extraction**: Draw bounding boxes around the connected components identified as detected defects.
 
-**Outcome**: Demonstrates that computer vision alone can localize defects like "Missing Holes" or "Spurs" without human intervention. [web:12]
+**Outcome**: Demonstrates that computer vision alone can localize defects like "Missing Holes" or "Spurs" without human intervention. 
 
 ### 2. The Training Data Generator (Module 2)
 
@@ -45,13 +45,13 @@ This module generates labeled ROIs for training a Convolutional Neural Network (
 3. Crop the corresponding regions of interest (ROIs) from the raw images.
 4. Automatically sort crops into class-specific folders (e.g., `Mouse_bite`, `Open_circuit`, `Short`).
 
-**Outcome**: A dataset of 2,953 high-quality, pre-labeled images ready for CNN training. [web:12]
+**Outcome**: A dataset of 2,953 high-quality, pre-labeled images ready for CNN training. 
 
 ## 💻 Setup & Usage
 
 ### Prerequisites
 - Python 3.10 or higher
-- DeepPCB Dataset (must include images, PCB_USED, and Annotations) [web:12]
+- DeepPCB Dataset (must include images, PCB_USED, and Annotations) 
 
 ## 📊 Results
 
@@ -69,7 +69,7 @@ Processed 693 image pairs from DeepPCB. Generated a balanced dataset:
 | Short             | ~491             |
 | Spur              | ~488             |
 | Spurious Copper   | ~503             |
-| **Total**         | **~2,953**       | [web:12]
+| **Total**         | **~2,953**       |
 
 ## 🔍 Example: Missing Hole Defect
 
