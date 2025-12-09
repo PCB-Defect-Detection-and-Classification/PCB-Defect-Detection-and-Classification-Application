@@ -1,44 +1,37 @@
-# 🛠️ PCB Defect Detection — Milestone 1
+# PCB Defect Detection - Milestone 1
 
-### Internship Project: Vision-Based PCB Quality Inspection  
-**Status:** ✔ Completed  
+## Project Overview
+**Status:** Completed  
 **Name:** Rochan Shah  
 **Domain:** Image Processing | OpenCV
 
----
-
-## 📌 Goal of Milestone-1
-To detect and localize manufacturing defects on Printed Circuit Boards (PCBs) using:
-
-- Golden Template (Perfect PCB)
+## Objective
+Detect and localize manufacturing defects on Printed Circuit Boards (PCBs) using:
+- Golden Template (Perfect PCB)  
 - Test Image (PCB with defects)
-- OpenCV-based Image Subtraction (No ML model yet)
+- OpenCV-based Image Subtraction
 
-This milestone only focuses on **defect visualization**, not classification.
+This milestone focuses on defect visualization and localization.
 
----
+## Implementation Steps
 
-## 🎯 What We Did
+1. Load template and defective PCB images
+2. Subtract template from test image  
+3. Generate defect mask using Otsu threshold
+4. Remove noise using morphological operations
+5. Detect contours and draw bounding boxes
+6. Crop defects as ROIs for future CNN training
 
-| Step | Work Done |
-|------|-----------|
-| 1️⃣ | Loaded template & defective PCB images |
-| 2️⃣ | Subtracted template from test image |
-| 3️⃣ | Generated defect mask using Otsu threshold |
-| 4️⃣ | Removed noise using Morphology |
-| 5️⃣ | Detected contours & drew bounding boxes |
-| 6️⃣ | Cropped defects as ROIs for CNN training |
-
-➡ Output: **Automated defect localization successfully implemented** ✔
+Result: Automated defect localization successfully implemented
 
 ---
 
-## 📂 Dataset Structure Used
+## Dataset Structure
 
 ```
 PCB_DATASET/
- ├── PCB_USED/ ➝ Defect-free reference images (01.JPG, 02.JPG…)
- └── images/   ➝ Test PCB images grouped by defect type
+ ├── PCB_USED/     # Template images (01.JPG, 02.JPG, etc.)
+ └── images/       # Test images grouped by defect type
        ├── Missing_hole/
        ├── Spur/
        ├── Short/
@@ -47,33 +40,22 @@ PCB_DATASET/
        └── Spurious_copper/
 ```
 
-Example filename:
-```
-12_missing_hole_08.jpg → uses template 12.JPG
-```
+Filename format: `12_missing_hole_08.jpg` uses template `12.JPG`
 
----
+## Results
 
-## 🔍 Results (Visual Proof)
-
-### ✔ Example: Missing Hole Defect
-
-| Template | Test Image |
-|---------|------------|
-| Template image used for comparison | Test image with missing hole defect |
+### Example: Missing Hole Detection
 
 | Threshold Mask | Cleaned Mask | Final Detection |
 |----------------|---------------|----------------|
 | <img src="output/masks/threshhold_defect_mask.png" width="280"/> | <img src="output/masks/cleaned_mask.png" width="280"/> | <img src="output/defectContours.png" width="280"/> |
 
-📌 Bright areas detected as defects  
-📌 Bounding boxes correctly highlight missing hole position
+- Bright areas indicate detected defects
+- Bounding boxes highlight defect positions
 
----
+### ROI Extraction (Defect Crops)
 
-### ✔ ROI Extraction Output (Defect Crops)
-
-These patches will be used to train deep learning classifier in Milestone-2 👇
+These extracted patches can be used for CNN training in Milestone-2:
 
 <img src="output/cropped/12_Missing_hole_0.png" width="150"/>
 <img src="output/cropped/12_Missing_hole_1.png" width="150"/>
@@ -83,52 +65,56 @@ These patches will be used to train deep learning classifier in Milestone-2 👇
 
 ---
 
-## 📦 Files in This Repository
+## Project Structure
 
 ```
 pcb_defect_detection/
  ├── src/
- │    ├── processing.py   # Image processing and defect detection
- │    └── extraction.py   # Feature extraction and analysis
+ │    ├── processing.py   # Image processing functions
+ │    ├── extraction.py   # ROI extraction functions  
+ │    └── utils.py        # Dataset utilities
  ├── notebook/
  │    └── PCB_defect_detection.ipynb
  ├── output/
- │    ├── masks/
- │    │    ├── threshhold_defect_mask.png
- │    │    └── cleaned_mask.png
- │    ├── cropped/
- │    │    ├── 12_Missing_hole_0.png
- │    │    ├── 12_Missing_hole_1.png
- │    │    ├── 12_Missing_hole_2.png
- │    │    ├── 12_Missing_hole_3.png
- │    │    └── 12_Missing_hole_4.png
- │    └── defectContours.png
- ├── main.py
+ │    ├── masks/          # Generated masks
+ │    ├── cropped/        # Extracted defect ROIs
+ │    └── results/        # Detection results
+ ├── main.py              # Main processing script
+ ├── test_system.py       # Testing script
+ ├── config.ini          # Configuration file
  ├── requirements.txt
  └── README.md
 ```
 
-🔹 Dataset not included due to size  
-🔹 Code paths can be updated based on system location
+Note: Dataset not included due to size
 
----
+## Usage
 
-## ▶️ Run Instructions
-
+### Install dependencies
 ```
 pip install -r requirements.txt
+```
+
+### Process entire dataset
+```
+python main.py --dataset /path/to/PCB_DATASET
+```
+
+### Process single image
+```
+python main.py --template template.jpg --test test_image.jpg
+```
+
+### Auto-detect dataset
+```
 python main.py
 ```
 
----
+## Conclusion
 
-## 🏁 Milestone-1 Conclusion
+- Successfully implemented image processing approach
+- Automated defect detection and localization  
+- Generated ROI dataset for future CNN training
 
-✔ Successfully implemented classical image-processing approach  
-✔ Defect masks & locations generated automatically  
-✔ ROI dataset ready for CNN-based Milestone-2 training
-
----
-
-## 👤 Author
-**Rochan Shah**  
+## Author
+Rochan Shah  
