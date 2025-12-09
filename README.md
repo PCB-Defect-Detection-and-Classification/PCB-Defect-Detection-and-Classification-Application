@@ -1,7 +1,7 @@
 # PCB Defect Detection - Milestone 1
 
 ## Project Overview
-**Status:** Completed  
+**Status:** ✔ Completed  
 **Name:** Rochan Shah  
 **Domain:** Image Processing | OpenCV
 
