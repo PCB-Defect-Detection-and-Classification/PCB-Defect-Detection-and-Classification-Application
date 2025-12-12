@@ -1,0 +1,23 @@
+Test Accuracy: 1.0000
+
+Classification Report:
+                 precision    recall  f1-score   support
+
+   missing_hole       1.00      1.00      1.00         3
+     mouse_bite       0.00      0.00      0.00         0
+   open_circuit       0.00      0.00      0.00         0
+          short       0.00      0.00      0.00         0
+           spur       0.00      0.00      0.00         0
+spurious_copper       0.00      0.00      0.00         0
+
+       accuracy                           1.00         3
+      macro avg       0.17      0.17      0.17         3
+   weighted avg       1.00      1.00      1.00         3
+
+Confusion Matrix:
+[[3 0 0 0 0 0]
+ [0 0 0 0 0 0]
+ [0 0 0 0 0 0]
+ [0 0 0 0 0 0]
+ [0 0 0 0 0 0]
+ [0 0 0 0 0 0]]

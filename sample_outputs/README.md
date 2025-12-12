@@ -33,3 +33,15 @@ These samples demonstrate:
 - Precise bounding box extraction
 - Individual ROI cropping for training data
 
+## Module 3 Outputs (Training)
+- `train_curves.png` - Training/validation loss and accuracy curves
+- `train_history.json` - Training/validation history (loss/acc per epoch)
+
+## Module 4 Outputs (Evaluation)
+- `confusion_matrix.png` - Confusion matrix for test evaluation
+- `evaluation_report.txt` - Test accuracy and classification report
+
+Additional highlights:
+- Training stability and metrics logging
+- Evaluation metrics and confusion matrix for quick reference
+
