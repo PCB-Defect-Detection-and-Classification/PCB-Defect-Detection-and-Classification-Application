@@ -11,6 +11,7 @@ ENV/
 
 # Dataset folder - exclude entirely
 pcb-defect-dataset/
+PCB-master/
 
 # Output files (keep some samples but exclude large batches)
 milestone1_outputs/**/*.jpg
@@ -25,9 +26,6 @@ module2_outputs/**/*.png
 module2_outputs/**/*.json
 !module2_outputs/contour_visualizations/sample_01_contours.jpg
 !module2_outputs/contour_visualizations/sample_02_contours.jpg
-
-# Sample outputs folder - explicitly include (for demonstration purposes)
-!sample_outputs/
 
 # IDE
 .vscode/
