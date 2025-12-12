@@ -1,0 +1,97 @@
+import torch
+import torch.nn as nn
+from torchvision import transforms
+from torch.utils.data import DataLoader
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.metrics import confusion_matrix, classification_report, accuracy_score
+import sys
+import os
+
+# Add module3 to path to import dataset and model
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../module3')))
+from dataset import PCBDefectDataset
+from model import get_model
+
+def evaluate_model():
+    # Configuration
+    DATA_DIR = os.path.abspath("module2_outputs/labeled_samples")
+    MODEL_PATH = "../models/efficientnet_pcb.pth"
+    TEST_INDICES_PATH = "../models/test_indices.pth"
+    OUTPUT_DIR = "../outputs"
+    IMG_SIZE = 128
+    BATCH_SIZE = 32
+    
+    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    print(f"Using device: {device}")
+
+    # Load Data
+    data_transforms = transforms.Compose([
+        transforms.Resize((IMG_SIZE, IMG_SIZE)),
+        transforms.ToTensor(),
+        transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])
+    ])
+    
+    full_dataset = PCBDefectDataset(root_dir=DATA_DIR, transform=data_transforms)
+    classes = full_dataset.classes
+    num_classes = len(classes)
+    
+    # Load Test Indices
+    if os.path.exists(TEST_INDICES_PATH):
+        test_indices = torch.load(TEST_INDICES_PATH)
+        test_subset = torch.utils.data.Subset(full_dataset, test_indices)
+        print(f"Loaded {len(test_subset)} test images from saved indices.")
+    else:
+        print("Test indices not found. Using random split (warning: might overlap with training data if not careful).")
+        # Fallback: just use a portion of the data
+        total_size = len(full_dataset)
+        test_size = int(total_size * 0.1)
+        _, test_subset = torch.utils.data.random_split(full_dataset, [total_size - test_size, test_size])
+    
+    test_loader = DataLoader(test_subset, batch_size=BATCH_SIZE, shuffle=False)
+
+    # Load Model
+    model = get_model(num_classes=num_classes).to(device)
+    model.load_state_dict(torch.load(MODEL_PATH, map_location=device))
+    model.eval()
+
+    all_preds = []
+    all_labels = []
+
+    with torch.no_grad():
+        for inputs, labels in test_loader:
+            inputs = inputs.to(device)
+            labels = labels.to(device)
+            
+            outputs = model(inputs)
+            _, preds = torch.max(outputs, 1)
+            
+            all_preds.extend(preds.cpu().numpy())
+            all_labels.extend(labels.cpu().numpy())
+
+    # Metrics
+    acc = accuracy_score(all_labels, all_preds)
+    print(f"Test Accuracy: {acc:.4f}")
+    
+    print("\nClassification Report:")
+    # Get unique labels in test set
+    unique_labels = sorted(list(set(all_labels)))
+    target_names = [classes[i] for i in unique_labels]
+    print(classification_report(all_labels, all_preds, labels=unique_labels, target_names=target_names))
+
+    # Confusion Matrix
+    cm = confusion_matrix(all_labels, all_preds)
+    plt.figure(figsize=(10, 8))
+    sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', xticklabels=classes, yticklabels=classes)
+    plt.xlabel('Predicted')
+    plt.ylabel('True')
+    plt.title('Confusion Matrix')
+    
+    if not os.path.exists(OUTPUT_DIR):
+        os.makedirs(OUTPUT_DIR)
+        
+    plt.savefig(os.path.join(OUTPUT_DIR, 'confusion_matrix.png'))
+    print(f"Confusion matrix saved to {os.path.join(OUTPUT_DIR, 'confusion_matrix.png')}")
+
+if __name__ == '__main__':
+    evaluate_model()
