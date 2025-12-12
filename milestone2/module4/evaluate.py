@@ -24,6 +24,7 @@ def evaluate_model():
     
     IMG_SIZE = 128
     BATCH_SIZE = 32
+    MODEL_NAME = os.environ.get("PCB_MODEL", "efficientnet_b0")  # or "resnet18"
     
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     print(f"Using device: {device}")
@@ -54,7 +55,7 @@ def evaluate_model():
     test_loader = DataLoader(test_subset, batch_size=BATCH_SIZE, shuffle=False)
 
     # Load Model
-    model = get_model(num_classes=num_classes).to(device)
+    model = get_model(num_classes=num_classes, model_name=MODEL_NAME).to(device)
     model.load_state_dict(torch.load(MODEL_PATH, map_location=device))
     model.eval()
 
@@ -76,14 +77,28 @@ def evaluate_model():
     acc = accuracy_score(all_labels, all_preds)
     print(f"Test Accuracy: {acc:.4f}")
     
+    # Check class distribution in test set
+    from collections import Counter
+    label_counts = Counter(all_labels)
+    print(f"\nTest set class distribution:")
+    for cls_idx, cls_name in enumerate(classes):
+        count = label_counts.get(cls_idx, 0)
+        print(f"  {cls_name}: {count} samples")
+    
     print("\nClassification Report:")
     # Get unique labels in test set
     unique_labels = sorted(list(set(all_labels)))
     target_names = [classes[i] for i in unique_labels]
+    
+    if len(unique_labels) < num_classes:
+        print(f"⚠️  Warning: Only {len(unique_labels)} out of {num_classes} classes present in test set.")
+        print(f"   Missing classes: {[classes[i] for i in range(num_classes) if i not in unique_labels]}")
+        print(f"   Classes with 0.00 metrics have no samples in the test set.\n")
+    
     print(classification_report(all_labels, all_preds, labels=unique_labels, target_names=target_names))
 
     # Confusion Matrix
-    cm = confusion_matrix(all_labels, all_preds)
+    cm = confusion_matrix(all_labels, all_preds, labels=list(range(num_classes)))
     plt.figure(figsize=(10, 8))
     sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', xticklabels=classes, yticklabels=classes)
     plt.xlabel('Predicted')
@@ -95,6 +110,27 @@ def evaluate_model():
         
     plt.savefig(os.path.join(OUTPUT_DIR, 'confusion_matrix.png'))
     print(f"Confusion matrix saved to {os.path.join(OUTPUT_DIR, 'confusion_matrix.png')}")
+
+    # Save metrics
+    metrics_path = os.path.join(OUTPUT_DIR, 'evaluation_report.txt')
+    with open(metrics_path, 'w', encoding='utf-8') as f:
+        f.write(f"Test Accuracy: {acc:.4f}\n\n")
+        f.write("Test set class distribution:\n")
+        for cls_idx, cls_name in enumerate(classes):
+            count = label_counts.get(cls_idx, 0)
+            f.write(f"  {cls_name}: {count} samples\n")
+        f.write("\n")
+        
+        if len(unique_labels) < num_classes:
+            f.write(f"WARNING: Only {len(unique_labels)} out of {num_classes} classes present in test set.\n")
+            f.write(f"   Missing classes: {[classes[i] for i in range(num_classes) if i not in unique_labels]}\n")
+            f.write(f"   Classes with 0.00 metrics have no samples in the test set.\n\n")
+        
+        f.write("Classification Report:\n")
+        f.write(classification_report(all_labels, all_preds, labels=list(range(num_classes)), target_names=classes, zero_division=0))
+        f.write("\nConfusion Matrix:\n")
+        f.write(str(cm))
+    print(f"Evaluation report saved to {metrics_path}")
 
 if __name__ == '__main__':
     evaluate_model()

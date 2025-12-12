@@ -1,5 +1,17 @@
 Test Accuracy: 1.0000
 
+Test set class distribution:
+  missing_hole: 3 samples
+  mouse_bite: 0 samples
+  open_circuit: 0 samples
+  short: 0 samples
+  spur: 0 samples
+  spurious_copper: 0 samples
+
+WARNING: Only 1 out of 6 classes present in test set.
+   Missing classes: ['mouse_bite', 'open_circuit', 'short', 'spur', 'spurious_copper']
+   Classes with 0.00 metrics have no samples in the test set.
+
 Classification Report:
                  precision    recall  f1-score   support
 

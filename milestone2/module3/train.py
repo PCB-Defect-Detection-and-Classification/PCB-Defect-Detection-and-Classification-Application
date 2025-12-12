@@ -8,6 +8,8 @@ from dataset import PCBDefectDataset
 from model import get_model
 import time
 import copy
+import matplotlib.pyplot as plt
+import json
 
 def train_model():
     # Configuration
@@ -23,6 +25,8 @@ def train_model():
     IMG_SIZE = 128
     VAL_SPLIT = 0.1
     TEST_SPLIT = 0.1
+    OUTPUT_DIR = os.path.join(BASE_DIR, "../outputs")
+    MODEL_NAME = os.environ.get("PCB_MODEL", "efficientnet_b0")  # or "resnet18"
     
     # Device configuration
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -51,32 +55,67 @@ def train_model():
     print(f"Classes found: {full_dataset.classes}")
     print(f"Total images: {len(full_dataset)}")
 
-    # Split Dataset
-    total_size = len(full_dataset)
-    val_size = int(total_size * VAL_SPLIT)
-    test_size = int(total_size * TEST_SPLIT)
-    train_size = total_size - val_size - test_size
-
-    train_dataset, val_dataset, test_dataset = random_split(
-        full_dataset, [train_size, val_size, test_size], 
-        generator=torch.Generator().manual_seed(42)
-    )
-
-    # Update transforms for validation and test sets (remove augmentation)
-    # Note: random_split wraps the dataset, so we can't easily change transform per split 
-    # if they share the underlying dataset object with one transform.
-    # A common workaround is to use a custom subset class or just accept training transforms on val for simplicity in this MVP,
-    # OR reload the dataset twice. Let's reload for cleanliness.
+    # Stratified Split to ensure all classes are represented in test set
+    from collections import defaultdict
+    import random
     
+    # Group indices by class
+    class_indices = defaultdict(list)
+    for idx in range(len(full_dataset)):
+        _, label = full_dataset[idx]
+        class_indices[label].append(idx)
+    
+    print(f"\nClass distribution:")
+    for cls_idx, cls_name in enumerate(full_dataset.classes):
+        print(f"  {cls_name}: {len(class_indices[cls_idx])} samples")
+    
+    # Stratified split: ensure at least 1 sample per class in test set (if possible)
+    train_indices = []
+    val_indices = []
+    test_indices = []
+    
+    random.seed(42)
+    for cls_idx, indices_list in class_indices.items():
+        random.shuffle(indices_list)
+        cls_size = len(indices_list)
+        
+        # For each class, try to get at least 1 sample in test set if class has >= 3 samples
+        if cls_size >= 3:
+            cls_test_size = max(1, int(cls_size * TEST_SPLIT))
+            cls_val_size = max(1, int(cls_size * VAL_SPLIT))
+            cls_train_size = cls_size - cls_test_size - cls_val_size
+        else:
+            # For very small classes, put 1 in test if possible, rest in train
+            cls_test_size = min(1, cls_size // 3) if cls_size >= 3 else 0
+            cls_val_size = min(1, (cls_size - cls_test_size) // 2) if cls_size >= 2 else 0
+            cls_train_size = cls_size - cls_test_size - cls_val_size
+        
+        test_indices.extend(indices_list[:cls_test_size])
+        val_indices.extend(indices_list[cls_test_size:cls_test_size+cls_val_size])
+        train_indices.extend(indices_list[cls_test_size+cls_val_size:])
+    
+    # Shuffle the final splits
+    random.shuffle(train_indices)
+    random.shuffle(val_indices)
+    random.shuffle(test_indices)
+    
+    print(f"\nSplit distribution:")
+    print(f"  Train: {len(train_indices)} samples")
+    print(f"  Val: {len(val_indices)} samples")
+    print(f"  Test: {len(test_indices)} samples")
+    
+    # Check test set class distribution
+    test_class_dist = defaultdict(int)
+    for idx in test_indices:
+        _, label = full_dataset[idx]
+        test_class_dist[label] += 1
+    print(f"\nTest set class distribution:")
+    for cls_idx, cls_name in enumerate(full_dataset.classes):
+        print(f"  {cls_name}: {test_class_dist[cls_idx]} samples")
+    
+    # Create datasets with proper transforms
     train_dataset = PCBDefectDataset(root_dir=DATA_DIR, transform=data_transforms['train'])
     val_dataset_full = PCBDefectDataset(root_dir=DATA_DIR, transform=data_transforms['val'])
-    
-    # Re-split using indices to ensure no overlap if we used same seed, but random_split on different objects might differ.
-    # Better approach: Split indices first.
-    indices = torch.randperm(total_size, generator=torch.Generator().manual_seed(42)).tolist()
-    train_indices = indices[:train_size]
-    val_indices = indices[train_size:train_size+val_size]
-    test_indices = indices[train_size+val_size:]
     
     train_subset = torch.utils.data.Subset(train_dataset, train_indices)
     val_subset = torch.utils.data.Subset(val_dataset_full, val_indices)
@@ -91,7 +130,7 @@ def train_model():
     print(f"Train size: {dataset_sizes['train']}, Val size: {dataset_sizes['val']}")
 
     # Model Setup
-    model = get_model(num_classes=num_classes).to(device)
+    model = get_model(num_classes=num_classes, model_name=MODEL_NAME).to(device)
     criterion = nn.CrossEntropyLoss()
     optimizer = optim.Adam(model.parameters(), lr=LEARNING_RATE)
 
@@ -99,6 +138,13 @@ def train_model():
     since = time.time()
     best_model_wts = copy.deepcopy(model.state_dict())
     best_acc = 0.0
+
+    history = {
+        'train_loss': [],
+        'val_loss': [],
+        'train_acc': [],
+        'val_acc': []
+    }
 
     for epoch in range(NUM_EPOCHS):
         print(f'Epoch {epoch}/{NUM_EPOCHS - 1}')
@@ -136,6 +182,14 @@ def train_model():
 
             print(f'{phase} Loss: {epoch_loss:.4f} Acc: {epoch_acc:.4f}')
 
+            # log history
+            if phase == 'train':
+                history['train_loss'].append(epoch_loss)
+                history['train_acc'].append(epoch_acc.item())
+            else:
+                history['val_loss'].append(epoch_loss)
+                history['val_acc'].append(epoch_acc.item())
+
             if phase == 'val' and epoch_acc > best_acc:
                 best_acc = epoch_acc
                 best_model_wts = copy.deepcopy(model.state_dict())
@@ -145,6 +199,40 @@ def train_model():
     time_elapsed = time.time() - since
     print(f'Training complete in {time_elapsed // 60:.0f}m {time_elapsed % 60:.0f}s')
     print(f'Best val Acc: {best_acc:4f}')
+
+    # Ensure output dir exists
+    if not os.path.exists(OUTPUT_DIR):
+        os.makedirs(OUTPUT_DIR)
+
+    # Plot training curves
+    plt.figure(figsize=(10,5))
+    plt.subplot(1,2,1)
+    plt.plot(history['train_loss'], label='Train Loss')
+    plt.plot(history['val_loss'], label='Val Loss')
+    plt.xlabel('Epoch')
+    plt.ylabel('Loss')
+    plt.title('Loss')
+    plt.legend()
+
+    plt.subplot(1,2,2)
+    plt.plot(history['train_acc'], label='Train Acc')
+    plt.plot(history['val_acc'], label='Val Acc')
+    plt.xlabel('Epoch')
+    plt.ylabel('Accuracy')
+    plt.title('Accuracy')
+    plt.legend()
+
+    curves_path = os.path.join(OUTPUT_DIR, "train_curves.png")
+    plt.tight_layout()
+    plt.savefig(curves_path, dpi=150)
+    plt.close()
+    print(f"Training curves saved to {curves_path}")
+
+    # Save history json
+    history_path = os.path.join(OUTPUT_DIR, "train_history.json")
+    with open(history_path, 'w') as f:
+        json.dump(history, f, indent=2)
+    print(f"Training history saved to {history_path}")
 
     # Save best model
     model.load_state_dict(best_model_wts)
