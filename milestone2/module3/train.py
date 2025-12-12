@@ -11,8 +11,12 @@ import copy
 
 def train_model():
     # Configuration
-    DATA_DIR = os.path.abspath("module2_outputs/labeled_samples")
-    MODEL_SAVE_PATH = "../models/efficientnet_pcb.pth"
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    DATA_DIR = os.path.join(BASE_DIR, "../../module2_outputs/labeled_samples")
+    MODEL_DIR = os.path.join(BASE_DIR, "../models")
+    MODEL_SAVE_PATH = os.path.join(MODEL_DIR, "efficientnet_pcb.pth")
+    TEST_INDICES_PATH = os.path.join(MODEL_DIR, "test_indices.pth")
+    
     BATCH_SIZE = 32
     NUM_EPOCHS = 20
     LEARNING_RATE = 0.001
@@ -144,13 +148,13 @@ def train_model():
 
     # Save best model
     model.load_state_dict(best_model_wts)
-    if not os.path.exists("../models"):
-        os.makedirs("../models")
+    if not os.path.exists(MODEL_DIR):
+        os.makedirs(MODEL_DIR)
     torch.save(model.state_dict(), MODEL_SAVE_PATH)
     print(f"Model saved to {MODEL_SAVE_PATH}")
 
     # Save test indices for Module 4 evaluation
-    torch.save(test_indices, "../models/test_indices.pth")
+    torch.save(test_indices, TEST_INDICES_PATH)
     print("Test indices saved.")
 
 if __name__ == '__main__':

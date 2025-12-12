@@ -15,10 +15,13 @@ from model import get_model
 
 def evaluate_model():
     # Configuration
-    DATA_DIR = os.path.abspath("module2_outputs/labeled_samples")
-    MODEL_PATH = "../models/efficientnet_pcb.pth"
-    TEST_INDICES_PATH = "../models/test_indices.pth"
-    OUTPUT_DIR = "../outputs"
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    DATA_DIR = os.path.join(BASE_DIR, "../../module2_outputs/labeled_samples")
+    MODEL_DIR = os.path.join(BASE_DIR, "../models")
+    MODEL_PATH = os.path.join(MODEL_DIR, "efficientnet_pcb.pth")
+    TEST_INDICES_PATH = os.path.join(MODEL_DIR, "test_indices.pth")
+    OUTPUT_DIR = os.path.join(BASE_DIR, "../outputs")
+    
     IMG_SIZE = 128
     BATCH_SIZE = 32
     

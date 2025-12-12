@@ -13,19 +13,19 @@ ENV/
 pcb-defect-dataset/
 PCB-master/
 
-# Output files (keep some samples but exclude large batches)
-milestone1_outputs/**/*.jpg
-milestone1_outputs/**/*.png
-milestone1_outputs/**/*.json
+# Output files (ignore bulk, keep selected samples)
+milestone1_outputs/
 !milestone1_outputs/visualizations/sample_01_complete.jpg
 !milestone1_outputs/visualizations/sample_02_complete.jpg
 
 # Module 2 outputs
-module2_outputs/**/*.jpg
-module2_outputs/**/*.png
-module2_outputs/**/*.json
+module2_outputs/
 !module2_outputs/contour_visualizations/sample_01_contours.jpg
 !module2_outputs/contour_visualizations/sample_02_contours.jpg
+
+# Milestone 2 artifacts (weights/outputs)
+milestone2/models/
+milestone2/outputs/
 
 # IDE
 .vscode/
