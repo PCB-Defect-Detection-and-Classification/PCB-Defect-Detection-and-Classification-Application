@@ -1,0 +1,18 @@
+data/dataset/
+data/masks/
+data/masks_clean/
+data/rois/
+# Python cache
+__pycache__/
+*.pyc
+
+# Datasets (large files)
+dataset/
+Milestone_2/dataset/
+
+# Annotations
+*.xml
+
+# OS files
+.DS_Store
+Thumbs.db

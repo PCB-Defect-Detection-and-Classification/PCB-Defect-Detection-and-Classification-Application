@@ -1,6 +1,0 @@
-data/dataset/
-data/masks/
-data/masks_clean/
-data/rois/
-__pycache__/
-*.pyc
