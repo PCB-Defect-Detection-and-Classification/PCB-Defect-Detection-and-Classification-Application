@@ -24,8 +24,13 @@ module2_outputs/
 !module2_outputs/contour_visualizations/sample_02_contours.jpg
 
 # Milestone 2 artifacts (weights/outputs)
-milestone2/models/
-milestone2/outputs/
+milestone2/models/*
+!milestone2/models/efficientnet_b0_pcb.pth
+!milestone2/models/test_indices.pth
+milestone2/outputs/*
+!milestone2/outputs/evaluation_report.txt
+!milestone2/outputs/confusion_matrix.png
+!milestone2/outputs/train_curves_focal.png
 
 # IDE
 .vscode/

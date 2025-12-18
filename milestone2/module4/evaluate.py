@@ -16,13 +16,13 @@ from model import get_model
 def evaluate_model():
     # Configuration
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-    DATA_DIR = os.path.join(BASE_DIR, "../../module2_outputs/labeled_samples")
+    DATA_DIR = os.path.join(BASE_DIR, "../../newdata")
     MODEL_DIR = os.path.join(BASE_DIR, "../models")
-    MODEL_PATH = os.path.join(MODEL_DIR, "efficientnet_pcb.pth")
+    MODEL_PATH = os.path.join(MODEL_DIR, "efficientnet_b0_pcb.pth")
     TEST_INDICES_PATH = os.path.join(MODEL_DIR, "test_indices.pth")
     OUTPUT_DIR = os.path.join(BASE_DIR, "../outputs")
     
-    IMG_SIZE = 128
+    IMG_SIZE = 300
     BATCH_SIZE = 32
     MODEL_NAME = os.environ.get("PCB_MODEL", "efficientnet_b0")  # or "resnet18"
     
@@ -33,12 +33,14 @@ def evaluate_model():
     data_transforms = transforms.Compose([
         transforms.Resize((IMG_SIZE, IMG_SIZE)),
         transforms.ToTensor(),
-        transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])
+        transforms.Normalize([0.1521, 0.3388, 0.1654], [0.0518, 0.0703, 0.0499])
     ])
     
     full_dataset = PCBDefectDataset(root_dir=DATA_DIR, transform=data_transforms)
     classes = full_dataset.classes
     num_classes = len(classes)
+    print(f"Classes found in eval: {classes}")
+    print(f"Num classes: {num_classes}")
     
     # Load Test Indices
     if os.path.exists(TEST_INDICES_PATH):
