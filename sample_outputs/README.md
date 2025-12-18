@@ -34,12 +34,11 @@ These samples demonstrate:
 - Individual ROI cropping for training data
 
 ## Module 3 Outputs (Training)
-- `train_curves.png` - Training/validation loss and accuracy curves
-- `train_history.json` - Training/validation history (loss/acc per epoch)
+- `train_curves.png` - Training/validation loss and accuracy curves (EfficientNet-B0)
 
 ## Module 4 Outputs (Evaluation)
-- `confusion_matrix.png` - Confusion matrix for test evaluation
-- `evaluation_report.txt` - Test accuracy and classification report
+- `confusion_matrix.png` - Confusion matrix showing 100% accuracy on test set
+- `evaluation_report.txt` - Full metrics and classification report
 
 Additional highlights:
 - Training stability and metrics logging
