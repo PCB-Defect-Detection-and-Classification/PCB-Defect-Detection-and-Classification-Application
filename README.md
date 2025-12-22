@@ -115,15 +115,20 @@ The system utilizes **Transfer Learning** to leverage features learned from larg
 #### Output 1: Model Performance
 The system achieved high reliability in classifying defects. The validation phase focused on ensuring the model could distinguish between visually similar defects like **“Spurs”** and **“Spurious Copper.”**
 
-- **Target Accuracy:** ≥ 95% test accuracy.  
+- **Target Accuracy:** ≥ 95% test accuracy.
+  
+  ![image alt](https://github.com/PCB-Defect-Detection-and-Classification/Akif-Mahmood/blob/23672e6d608de7154191ea640876028527b5581f/Sample%20Results/Model%20performance.png)
 - **Inference Speed:** Processed images in ≤ 3 seconds per image, meeting the target for real-time application needs.
 
 #### Output 2: Evaluation Metrics
 Detailed performance was tracked using:
 
-- **Confusion Matrix:** To identify specific classes where the model might confuse one defect for another.  
+- **Confusion Matrix:** To identify specific classes where the model might confuse one defect for another.
+  
+ ![image alt](https://github.com/PCB-Defect-Detection-and-Classification/Akif-Mahmood/blob/23672e6d608de7154191ea640876028527b5581f/Sample%20Results/Confusion%20Matrix.png)
 - **Loss/Accuracy Curves:** Demonstrating steady convergence during the training epochs.
 
+ ![image alt](https://github.com/PCB-Defect-Detection-and-Classification/Akif-Mahmood/blob/23672e6d608de7154191ea640876028527b5581f/Sample%20Results/Traning%20and%20validation%20Accuracy%20%26%20loss.png)
 ---
 
 ### 🔍 Example: Classification Outcome
