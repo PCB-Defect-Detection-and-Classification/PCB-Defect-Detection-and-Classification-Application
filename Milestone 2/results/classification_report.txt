@@ -1,0 +1,12 @@
+                 precision    recall  f1-score   support
+
+   Missing_hole       1.00      1.00      1.00        76
+     Mouse_bite       1.00      1.00      1.00        75
+   Open_circuit       1.00      1.00      1.00        73
+          Short       1.00      1.00      1.00        75
+           Spur       1.00      1.00      1.00        74
+Spurious_copper       1.00      1.00      1.00        76
+
+       accuracy                           1.00       449
+      macro avg       1.00      1.00      1.00       449
+   weighted avg       1.00      1.00      1.00       449
