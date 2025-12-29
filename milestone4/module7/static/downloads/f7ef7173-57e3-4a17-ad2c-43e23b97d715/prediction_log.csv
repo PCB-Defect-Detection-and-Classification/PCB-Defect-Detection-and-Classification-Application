@@ -1,0 +1,4 @@
+Defect Class,Confidence,BBox_X,BBox_Y,BBox_W,BBox_H
+missing_hole,0.9995,2467,1284,50,41
+missing_hole,0.9999,1734,805,55,46
+missing_hole,0.9963,1623,347,48,44

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCB Defect AI | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <header>
+            <div class="header-left">
+                <h1>PCB Defect Detection AI</h1>
+                <p style="color: var(--text-secondary); font-size: 0.85rem;">Milestone 3: Neural Inference Dashboard</p>
+            </div>
+            <div class="status-badge">
+                <i class="fas fa-bolt"></i> Live Inference Active
+            </div>
+        </header>
+
+        <main class="main-grid">
+            <!-- Sidebar: Controls -->
+            <section class="sidebar">
+                <div class="glass-card upload-section">
+                    <h3 style="margin-bottom: 1rem; font-size: 1rem;">1. Data Acquisition</h3>
+
+                    <div class="upload-box" id="template-dropzone"
+                        onclick="document.getElementById('template-input').click()">
+                        <i class="fas fa-microchip"></i>
+                        <p>Upload Template image</p>
+                        <input type="file" id="template-input" hidden accept="image/*">
+                        <img id="template-preview" class="image-preview-mini">
+                    </div>
+
+                    <div class="upload-box" id="test-dropzone" onclick="document.getElementById('test-input').click()">
+                        <i class="fas fa-search-plus"></i>
+                        <p>Upload Test image</p>
+                        <input type="file" id="test-input" hidden accept="image/*">
+                        <img id="test-preview" class="image-preview-mini">
+                    </div>
+
+                    <button class="btn btn-primary" id="analyze-btn" disabled>
+                        <i class="fas fa-brain"></i> Start Detection
+                    </button>
+                </div>
+
+                <div class="glass-card pipeline-info">
+                    <h3 style="margin-bottom: 0.8rem; font-size: 1rem;">Pipeline Specs</h3>
+                    <ul style="list-style: none; font-size: 0.85rem; color: var(--text-secondary);">
+                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check-circle"
+                                style="color: var(--accent-cyan);"></i> EfficientNet-B0 Backbone</li>
+                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check-circle"
+                                style="color: var(--accent-cyan);"></i> Adaptive Feature Alignment</li>
+                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check-circle"
+                                style="color: var(--accent-cyan);"></i> Real-time ROI Subtraction</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Main: Visualization and Results -->
+            <section class="display-area">
+                <div class="glass-card" style="position: relative;">
+                    <h3 style="margin-bottom: 1.5rem; font-size: 1rem;">2. Neural Analysis Visualization</h3>
+
+                    <div id="loading-overlay">
+                        <div class="spinner"></div>
+                        <p style="margin-top: 1rem; color: var(--accent-cyan); font-weight: 500;">Analyzing circuitry...
+                        </p>
+                    </div>
+
+                    <div class="result-display">
+                        <div class="display-main" style="grid-column: span 2;">
+                            <div class="image-frame" id="main-frame">
+                                <div class="frame-label">Inference Visualization (Annotated)</div>
+                                <div style="color: var(--text-secondary); text-align: center; padding: 2rem;"
+                                    id="placeholder-text">
+                                    <i class="fas fa-image"
+                                        style="font-size: 3rem; opacity: 0.2; margin-bottom: 1rem;"></i>
+                                    <p>Upload images to begin analysis</p>
+                                </div>
+                                <img id="annotated-img" style="display: none;">
+                            </div>
+                        </div>
+                        <div class="image-frame" style="aspect-ratio: 16/9;">
+                            <div class="frame-label">Template Reference</div>
+                            <img id="ref-template-img">
+                        </div>
+                        <div class="image-frame" style="aspect-ratio: 16/9;">
+                            <div class="frame-label">Aligned Test Image</div>
+                            <img id="ref-aligned-img">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <h3 style="margin-bottom: 1rem; font-size: 1rem;">3. Detection Breakdown</h3>
+                    <div id="no-results-text" style="color: var(--text-secondary); font-size: 0.9rem;">
+                        Waiting for analysis...
+                    </div>
+                    <button id="export-btn" class="btn btn-primary"
+                        style="display: none; width: 100%; margin-bottom: 1rem; background: var(--glass-highlight); border: 1px solid var(--accent-cyan);">
+                        <i class="fas fa-download"></i> Export Results (ZIP)
+                    </button>
+                    <table class="results-table" id="results-table" style="display: none;">
+                        <thead>
+                            <tr>
+                                <th>Defect Class</th>
+                                <th>Confidence</th>
+                                <th>Position (X, Y, W, H)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="results-body">
+                            <!-- Results will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
