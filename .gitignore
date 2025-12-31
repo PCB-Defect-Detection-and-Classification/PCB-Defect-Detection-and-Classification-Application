@@ -16,3 +16,45 @@ Milestone_2/dataset/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+venv/
+.env/
+
+# Streamlit
+.streamlit/
+
+# Temp files
+temp/
+
+# Model weights
+*.pth
+
+# OS
+.DS_Store
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+
+# Model files
+*.pth
+
+# Images & datasets
+*.jpg
+*.jpeg
+*.png
+
+# Outputs
+results/
+temp/
+
+# OS files
+.DS_Store
