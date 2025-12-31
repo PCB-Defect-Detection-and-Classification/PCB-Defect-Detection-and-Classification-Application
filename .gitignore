@@ -58,3 +58,12 @@ temp/
 
 # OS files
 .DS_Store
+
+# Ignore all images by default
+*.jpg
+*.jpeg
+*.png
+
+# BUT allow milestone result screenshots
+!Milestone_3/results/*.png
+
