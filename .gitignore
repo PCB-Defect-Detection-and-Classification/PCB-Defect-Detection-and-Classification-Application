@@ -67,3 +67,10 @@ temp/
 # BUT allow milestone result screenshots
 !Milestone_3/results/*.png
 
+!Milestone_4/results/*.png
+
+!Milestone_4/results/*.csv
+
+!Milestone_4/docs/*.pdf
+
+!Milestone_4/docs/*.png
