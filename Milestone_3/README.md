@@ -54,30 +54,42 @@ Milestone 3 delivers a **complete, production-ready web application** that integ
 ## 📂 Project Structure
 
 ```
-Milestone_3/
-├── backend_inference.py     # 550+ lines: Complete inference engine
-├── config.py                # Configuration and parameters
-├── utils.py                 # Helper functions for image processing
-├── test_backend.py          # Backend verification tests
-├── screenshots/             # Application screenshots
-│   ├── Screenshot 2026-01-07 145659.png
-│   ├── Screenshot 2026-01-07 145745.png
-│   ├── Screenshot 2026-01-07 150837.png
-│   ├── Screenshot 2026-01-07 151022.png
-│   └── Screenshot 2026-01-07 151046.png
-├── README.md               # This file
-├── IMPLEMENTATION.md       # Technical implementation details
-├── PROJECT_SUMMARY.md      # Project overview
-└── QUICKSTART.md           # Quick setup guide
-
-pcb_defect_detection/
-├── app.py                   # 465+ lines: Streamlit web interface
-├── main.py                  # Main execution script
-├── train_classifier.py      # Model training script
-├── requirements.txt         # Python dependencies
-└── output/
-    └── models/
-        └── pcb_defect_model.keras  # Trained CNN model
+PCB_DEFECT_DETECTION/
+├── .gitignore                      # Git ignore rules
+├── COMPLETE_PROJECT_GUIDE.md       # Comprehensive project documentation
+├── Milestone_3/                    # Backend inference modules
+│   ├── backend_inference.py        # 550+ lines: Complete inference engine
+│   ├── config.py                   # Configuration and parameters
+│   ├── utils.py                    # Helper functions for image processing
+│   ├── test_backend.py             # Backend verification tests
+│   ├── __init__.py                 # Package initialization
+│   ├── screenshots/                # Application UI screenshots
+│   │   ├── Screenshot 2026-01-07 145659.png
+│   │   ├── Screenshot 2026-01-07 145745.png
+│   │   ├── Screenshot 2026-01-07 150837.png
+│   │   ├── Screenshot 2026-01-07 151022.png
+│   │   └── Screenshot 2026-01-07 151046.png
+│   └── README.md                   # This file - Milestone 3 documentation
+└── pcb_defect_detection/           # Main application directory
+    ├── app.py                      # 465+ lines: Streamlit web interface
+    ├── main.py                     # Main execution script
+    ├── predict.py                  # Inference script
+    ├── train_classifier.py         # Model training script
+    ├── run_complete_pipeline.py    # Complete pipeline execution
+    ├── requirements.txt            # Python dependencies
+    ├── README.md                   # Main project documentation
+    ├── src/                        # Core processing modules
+    │   ├── classifier.py           # Classification utilities
+    │   ├── extraction.py           # Feature extraction
+    │   ├── processing.py           # Image processing functions
+    │   ├── training.py             # Model training utilities
+    │   └── utils.py                # Helper functions
+    ├── notebook/                   # Jupyter notebooks
+    │   └── PCB_defect_detection_(1).ipynb
+    └── output/                     # Output directory
+        ├── models/                 # Trained models
+        │   └── pcb_defect_model.keras
+        └── results/                # Generated results
 ```
 
 ---
@@ -654,10 +666,10 @@ def detect():
 
 ## 📚 Additional Resources
 
-### Documentation Files
-- **[IMPLEMENTATION.md](IMPLEMENTATION.md)** - Detailed technical implementation
-- **[PROJECT_SUMMARY.md](PROJECT_SUMMARY.md)** - Complete project overview
-- **[QUICKSTART.md](QUICKSTART.md)** - Fast setup guide
+### Documentation
+- **[COMPLETE_PROJECT_GUIDE.md](../COMPLETE_PROJECT_GUIDE.md)** - Comprehensive project documentation covering all milestones
+- **[Main Project README](../pcb_defect_detection/README.md)** - Application documentation
+- **This README** - Milestone 3 specific implementation details
 
 ### Related Milestones
 - **Milestone 1**: Image processing and defect detection algorithms
@@ -665,9 +677,10 @@ def detect():
 - **Milestone 3**: Web application and integration (current)
 
 ### External Resources
-- [Streamlit Documentation](https://docs.streamlit.io/)
-- [TensorFlow Guide](https://www.tensorflow.org/guide)
-- [OpenCV Tutorials](https://docs.opencv.org/master/d9/df8/tutorial_root.html)
+- [Streamlit Documentation](https://docs.streamlit.io/) - Web framework
+- [TensorFlow Guide](https://www.tensorflow.org/guide) - Deep learning
+- [OpenCV Tutorials](https://docs.opencv.org/master/d9/df8/tutorial_root.html) - Computer vision
+- [GitHub Repository](https://github.com/PCB-Defect-Detection-and-Classification/rochan_shah) - Source code
 
 ---
 
