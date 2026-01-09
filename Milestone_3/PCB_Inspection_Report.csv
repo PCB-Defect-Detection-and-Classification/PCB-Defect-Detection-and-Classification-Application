@@ -1,0 +1,4 @@
+id,type,conf,confidence,ai_label
+13,Short Circuit,90.0,90.0,Missing Hole
+22,Short Circuit,90.0,90.0,Missing Hole
+42,Short Circuit,90.0,90.0,Missing Hole
