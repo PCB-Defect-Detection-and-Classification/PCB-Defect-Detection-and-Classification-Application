@@ -137,10 +137,87 @@ Detailed performance was tracked using:
 
 ---
 
-### 🔜 Next Steps (Milestone 3 & 4)
-- **UI Integration:** Build the **Streamlit/HTML frontend** to allow users to upload images and see live detection and classification results.  
-- **System Finalization:** Develop the **backend inference pipeline** that connects the **OpenCV** localization with the **CNN classifier**.  
-- **Export Functionality:** Enable **CSV** and annotated image logging for documentation and analysis.
+# 📘 Milestone 3: Frontend & Backend Integration
+
+**Phase:** Milestone 3  
+**Focus:** Application Development & System Integration  
+
+🎯 **Objective:**  
+Build a production-ready Web UI for real-time **[Insert Project Name, e.g., Medical Imaging / Infrastructure]** analysis.
+
+🛠️ **Tech Stack:**  
+Streamlit, OpenCV, TensorFlow/PyTorch, PIL, [Insert other libraries]
+
+---
+
+## 📖 Milestone Overview
+
+This final milestone serves as the **"Bridge"** — integrating the high-performance models developed in Milestones 1 & 2 into a seamless, interactive experience.  
+The system transforms raw data into actionable insights, allowing non-technical stakeholders to perform complex AI diagnostics with a single click.
+
+---
+
+## 💻 Module 5: Web UI (Frontend)
+
+The frontend is built on **Streamlit**, designed for speed and clarity. It focuses on reducing **cognitive load** by presenting complex AI outputs through intuitive visualizations.
+
+### ✨ Key Features
+- **Dynamic Parameter Tuning:** A sidebar allows users to adjust sensitivity (thresholds) on the fly, instantly updating UI results.
+  
+  ![image alt](https://github.com/PCB-Defect-Detection-and-Classification/Akif-Mahmood/blob/73ea37ca5311b812df26131860bad0232ed27932/Milestone_3/SS_before_images%20upload%20.png)
+- **Smart Media Uploader:** Supports drag-and-drop for [Images / Video / Data files] with real-time validation.
+  
+  ![image alt](https://github.com/PCB-Defect-Detection-and-Classification/Akif-Mahmood/blob/73ea37ca5311b812df26131860bad0232ed27932/Milestone_3/Uploaded%20both%20images.png)
+- **Interactive Overlays:** Uses custom CSS/JavaScript components to overlay AI predictions directly onto the source media.
+  
+  ![image alt](https://github.com/PCB-Defect-Detection-and-Classification/Akif-Mahmood/blob/73ea37ca5311b812df26131860bad0232ed27932/Milestone_3/Interctive%20image%20comparison%20.png)
+- **One-Click Export:** A dedicated reporting engine compiles results into a professional PDF or CSV summary.
+  
+  ![image alt](https://github.com/PCB-Defect-Detection-and-Classification/Akif-Mahmood/blob/73ea37ca5311b812df26131860bad0232ed27932/Milestone_3/Download%20options.png)
+
+---
+
+## ⚙️ Module 6: Backend & Inference Engine
+
+The backend (orchestrated in `app.py` or `engine.py`) manages the lifecycle of a request — from pre-processing to model inference and post-analysis.
+
+### 🚀 The "Dual-Stream" Processing Strategy
+
+To ensure both speed and accuracy, the backend utilizes a **tiered approach**:
+
+1. **Preprocessing Stream:** Normalizes input data (resizing, denoising, color correction) so that the AI sees data in its optimal form.  
+2. **Inference Stream:** Routes cleaned data through the trained models.  
+3. **Post-Processing Logic:** Applies Non-Maximum Suppression (NMS) or custom logic to filter noise and format the coordinates for the frontend.
+
+---
+
+## 🖼️ Application Showcase
+
+### 1. The Dashboard (Initial State)
+A minimalist entry point featuring a secure upload zone and a **System Readiness** check to ensure AI models are preloaded in cache.
+
+### 2. Real-Time Processing
+Displays a **Processing** state as users interact, showcasing the AI's ability to handle high-resolution inputs with low latency.
+
+### 3. Visual Analysis Map
+The core view where AI predictions (bounding boxes / heatmaps) are rendered. Each detection is **color-coded by category** for instant recognition.
+
+### 4. Comparative Analysis
+Includes a **Side-by-Side** view or **Overlay Toggle** allowing users to compare the original input with the AI’s interpreted output.
+
+### 5. Analytical Results & Logs
+A structured data table breaks down the **confidence** of every prediction, providing transparency for professional-grade tools.
+
+---
+
+## ✅ Final Project Status
+
+| Milestone | Objective | Status | Result |
+|------------|------------|---------|---------|
+| **M1** | [e.g., Data Extraction] | ✅ Complete | [e.g., 99% Precision] |
+| **M2** | [e.g., Model Training] | ✅ Complete | [e.g., 98% mAP] |
+| **M3** | System Integration | ✅ Complete | Fully Functional App |
+
 
 ---
 
